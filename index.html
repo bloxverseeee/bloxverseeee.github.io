@@ -1,990 +1,470 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bloxverse Live Ticket Booking</title>
+    <!-- Google Fonts: Poppins -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Poppins', sans-serif;
+        }
 
-<title>Bloxverseeee</title>
+        :root {
+            --bg-dark: #090d16;
+            --panel-dark: #131a2e;
+            --accent-glow: #ff007f;
+            --accent-blue: #00f0ff;
+            --text-main: #ffffff;
+            --text-muted: #8fa0dd;
+            --border: #222f54;
+        }
 
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+            overflow-x: hidden;
+            perspective: 1000px;
+        }
 
-<style>
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+            animation: fadeInDown 1s ease;
+        }
 
-*{
-margin:0;
-padding:0;
-box-sizing:border-box;
-font-family:'Poppins',sans-serif;
-}
+        header h1 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            background: linear-gradient(45deg, var(--accent-glow), var(--accent-blue));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 30px rgba(0, 240, 255, 0.3);
+        }
 
-body{
-background:#0a0a0a;
-color:white;
-overflow-x:hidden;
-}
+        header p {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+            margin-top: 5px;
+            font-weight: 300;
+        }
 
-/* HEADER */
+        /* 3D Glassmorphism Cards */
+        .card {
+            background: rgba(19, 26, 46, 0.8);
+            border: 1px solid var(--border);
+            border-radius: 24px;
+            padding: 35px;
+            margin-bottom: 30px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5), 
+                        inset 0 1px 2px rgba(255, 255, 255, 0.1);
+            transform-style: preserve-3d;
+            transform: rotateX(5deg);
+            transition: transform 0.5s ease, box-shadow 0.5s ease;
+            backdrop-filter: blur(10px);
+            width: 100%;
+            max-width: 650px;
+        }
 
-header{
-padding:40px 20px;
-text-align:center;
-background:linear-gradient(90deg,#5d00ff,#8d45ff);
-box-shadow:0 0 30px rgba(128,0,255,0.4);
-}
+        .card:hover {
+            transform: rotateX(0deg) scale(1.02);
+            box-shadow: 0 30px 60px rgba(0, 240, 255, 0.15), 
+                        inset 0 1px 5px rgba(255, 255, 255, 0.2);
+            border-color: var(--accent-blue);
+        }
 
-header h1{
-font-size:3.5rem;
-font-weight:800;
-}
+        .card h2 {
+            font-size: 1.6rem;
+            margin-bottom: 20px;
+            color: #fff;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+        }
 
-header p{
-margin-top:10px;
-font-size:1.2rem;
-opacity:0.95;
-}
+        /* Benefits Grid */
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+            gap: 15px;
+            margin-bottom: 25px;
+        }
 
-/* NAV */
+        .benefit-item {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            padding: 15px;
+            border-radius: 12px;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
 
-nav{
-display:flex;
-justify-content:center;
-gap:15px;
-padding:20px;
-background:#111;
-flex-wrap:wrap;
-border-bottom:1px solid #222;
-position:sticky;
-top:0;
-z-index:999;
-}
+        .benefit-item:hover {
+            background: rgba(0, 240, 255, 0.05);
+            border-color: var(--accent-blue);
+            transform: translateY(-5px);
+        }
 
-nav button{
-padding:12px 22px;
-border:none;
-border-radius:14px;
-background:#1d1d1d;
-color:white;
-font-weight:700;
-cursor:pointer;
-transition:0.3s;
-}
+        .benefit-icon {
+            font-size: 1.8rem;
+            margin-bottom: 8px;
+            display: block;
+        }
 
-nav button:hover{
-background:#6a00ff;
-transform:translateY(-3px);
-}
+        .benefit-title {
+            font-weight: 600;
+            font-size: 0.9rem;
+            color: #fff;
+        }
 
-/* SECTIONS */
+        .benefit-desc {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            margin-top: 4px;
+        }
 
-.section{
-display:none;
-max-width:1100px;
-margin:auto;
-padding:40px 20px;
-animation:fade 0.3s ease;
-}
+        /* Inputs & Buttons */
+        .form-group {
+            margin-bottom: 20px;
+        }
 
-.active{
-display:block;
-}
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
 
-.card{
-background:#141414;
-padding:30px;
-border-radius:24px;
-margin-bottom:25px;
-border:1px solid #222;
-box-shadow:0 0 20px rgba(0,0,0,0.3);
-}
+        input {
+            width: 100%;
+            padding: 16px;
+            background-color: rgba(9, 13, 22, 0.9);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            color: #fff;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
 
-.card h2{
-margin-bottom:20px;
-font-size:2rem;
-}
+        input:focus {
+            outline: none;
+            border-color: var(--accent-glow);
+            box-shadow: 0 0 15px rgba(255, 0, 127, 0.4);
+        }
 
-.book{
-background:#1c1c1c;
-padding:25px;
-border-radius:18px;
-margin-top:20px;
-}
+        .btn {
+            width: 100%;
+            padding: 16px;
+            background: linear-gradient(45deg, var(--accent-glow), #b000ff);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(255, 0, 127, 0.4);
+        }
 
-.book button,
-.premium-btn,
-.submit-btn{
-margin-top:18px;
-padding:13px 24px;
-border:none;
-border-radius:14px;
-background:#6a00ff;
-color:white;
-font-weight:700;
-cursor:pointer;
-transition:0.3s;
-}
+        .btn:hover {
+            background: linear-gradient(45deg, #b000ff, var(--accent-blue));
+            box-shadow: 0 6px 25px rgba(0, 240, 255, 0.5);
+            transform: translateY(-2px);
+        }
 
-.book button:hover,
-.premium-btn:hover,
-.submit-btn:hover{
-transform:scale(1.05);
-}
+        /* 3D Ticket Pass */
+        .ticket-pass {
+            background: linear-gradient(135deg, #1f1235 0%, #0d0614 100%);
+            border: 2px dashed var(--accent-blue);
+            padding: 30px;
+            border-radius: 16px;
+            text-align: center;
+            margin-top: 25px;
+            display: none;
+            position: relative;
+            transform: rotateY(-10deg);
+            box-shadow: -10px 15px 30px rgba(0,0,0,0.7);
+            animation: ticketEntry 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+        }
 
-input,
-textarea{
-width:100%;
-padding:15px;
-border:none;
-border-radius:12px;
-margin-top:12px;
-background:#222;
-color:white;
-}
+        .live-banner {
+            background: #ff0055;
+            color: white;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: bold;
+            animation: pulse 1.5s infinite;
+            display: inline-block;
+            margin-bottom: 15px;
+            box-shadow: 0 0 10px #ff0055;
+        }
 
-.notice{
-margin-top:15px;
-opacity:0.7;
-}
+        .stream-link-box a {
+            color: var(--accent-blue);
+            font-size: 1.1rem;
+            font-weight: 600;
+            word-break: break-all;
+            text-decoration: none;
+            display: inline-block;
+            margin-top: 10px;
+            padding: 10px 20px;
+            background: rgba(0, 240, 255, 0.1);
+            border: 1px solid var(--accent-blue);
+            border-radius: 8px;
+            transition: all 0.3s;
+        }
 
-.order{
-background:#1f1f1f;
-padding:15px;
-border-radius:14px;
-margin-top:12px;
-}
+        .stream-link-box a:hover {
+            background: var(--accent-blue);
+            color: #000;
+            box-shadow: 0 0 15px var(--accent-blue);
+        }
 
-.locked{
-color:#ff7676;
-font-weight:700;
-}
+        /* Tabs Control */
+        .tabs {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 25px;
+            width: 100%;
+            max-width: 650px;
+        }
 
-@keyframes fade{
-from{
-opacity:0;
-transform:translateY(10px);
-}
-to{
-opacity:1;
-transform:translateY(0px);
-}
-}
+        .tab-btn {
+            flex: 1;
+            padding: 14px;
+            background-color: var(--panel-dark);
+            border: 1px solid var(--border);
+            color: var(--text-muted);
+            border-radius: 12px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
 
-/* BOOK VIEWER */
+        .tab-btn.active {
+            background: linear-gradient(45deg, #131a2e, #1a264a);
+            color: var(--accent-blue);
+            border-color: var(--accent-blue);
+            box-shadow: 0 0 15px rgba(0, 240, 255, 0.2);
+        }
 
-#bookViewer{
-display:none;
-position:fixed;
-inset:0;
-background:#050505;
-overflow-y:auto;
-z-index:999999;
-}
+        .view-section {
+            display: none;
+            width: 100%;
+        }
 
-.hero{
-height:420px;
-background:url('https://images.unsplash.com/photo-1542751371-adc38448a05e?q=80&w=2070&auto=format&fit=crop') center/cover;
-position:relative;
-display:flex;
-align-items:center;
-justify-content:center;
-text-align:center;
-}
+        .view-section.active {
+            display: block;
+            animation: fadeInUp 0.5s ease;
+        }
 
-.hero::before{
-content:"";
-position:absolute;
-inset:0;
-background:rgba(0,0,0,0.6);
-}
+        .status-box {
+            background: rgba(16, 185, 129, 0.15);
+            border: 1px solid #10b981;
+            color: #10b981;
+            padding: 15px;
+            border-radius: 12px;
+            margin-top: 15px;
+            display: none;
+            text-align: center;
+            font-weight: 600;
+        }
 
-.hero-content{
-position:relative;
-z-index:2;
-padding:20px;
-}
-
-.hero h1{
-font-size:4rem;
-font-weight:800;
-}
-
-.hero p{
-margin-top:15px;
-font-size:1.2rem;
-}
-
-.book-nav{
-position:sticky;
-top:0;
-z-index:999;
-background:#111;
-padding:18px;
-display:flex;
-justify-content:center;
-gap:20px;
-flex-wrap:wrap;
-border-bottom:1px solid #222;
-}
-
-.book-nav a{
-text-decoration:none;
-color:white;
-font-weight:600;
-}
-
-.book-nav a:hover{
-color:#9f5cff;
-}
-
-.book-container{
-max-width:1100px;
-margin:auto;
-padding:60px 20px;
-}
-
-.book-section{
-margin-bottom:100px;
-}
-
-.book-section h2{
-font-size:3rem;
-margin-bottom:35px;
-border-left:6px solid white;
-padding-left:18px;
-}
-
-.book-section img{
-width:100%;
-border-radius:18px;
-margin-bottom:35px;
-}
-
-.book-section p{
-font-size:1.1rem;
-line-height:2;
-color:#e5e5e5;
-margin-bottom:20px;
-}
-
-.close-book{
-position:fixed;
-top:20px;
-right:20px;
-z-index:9999999;
-padding:12px 18px;
-border:none;
-border-radius:14px;
-background:red;
-color:white;
-font-weight:700;
-cursor:pointer;
-}
-
-.footer{
-padding:40px;
-text-align:center;
-background:#0d0d0d;
-border-top:1px solid #222;
-color:#999;
-}
-
-</style>
+        /* Animations */
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes pulse {
+            0% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.05); opacity: 0.7; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        @keyframes ticketEntry {
+            from { transform: rotateY(-40deg) scale(0.8); opacity: 0; }
+            to { transform: rotateY(-10deg) scale(1); opacity: 1; }
+        }
+    </style>
 </head>
 <body>
 
-<!-- HEADER -->
-
-<header>
-
-<h1>Bloxverseeee</h1>
-
-<p>
-You think it, we make it
-</p>
-
-</header>
-
-<!-- NAVBAR -->
-
-<nav>
-
-<button onclick="showTab('ebooks')">
-E-books
-</button>
-
-<button onclick="showTab('thumbnail')">
-Thumbnail
-</button>
-
-<button onclick="showTab('premium')">
-Premium
-</button>
-
-<button onclick="openPremiumFeatures()">
-Premium Features
-</button>
-
-</nav>
-
-<!-- EBOOKS -->
-
-<section id="ebooks" class="section active">
-
-<div class="card">
-
-<h2>Free E-books</h2>
-
-<div class="book">
-
-<h3>Rivals legend journey</h3>
-
-<p style="margin-top:10px;opacity:0.8;">
-Become a Rivals pro with the complete mastery guide written by Bloxverseeee.
-</p>
-
-<button onclick="openBook()">
-Open
-</button>
-
-</div>
-
-<p class="notice">
-More free books coming soon...
-</p>
-
-<div class="book">
-
-<h3>Create your own book</h3>
-
-<button class="premium-btn" onclick="goPremiumOrFeature()">
-Get Premium
-</button>
-
-</div>
-
-</div>
-
-</section>
-
-<!-- THUMBNAIL -->
-
-<section id="thumbnail" class="section">
-
-<div class="card">
-
-<h2>Free Thumbnails</h2>
-
-<p>
-No free thumbnail available
-</p>
-
-<div class="book">
-
-<h3>Create your own thumbnail</h3>
-
-<button class="premium-btn" onclick="goPremiumOrFeature()">
-Get Premium
-</button>
-
-</div>
-
-</div>
-
-</section>
-
-<!-- PREMIUM -->
-
-<section id="premium" class="section">
-
-<div class="card">
-
-<h2>Get Premium</h2>
-
-<p>
-Subscribe to @bloxverseeee and like all videos.
-</p>
-
-<br>
-
-<input type="email" id="premiumEmail" placeholder="Enter your email">
-
-<button class="premium-btn" onclick="verifyPremium()">
-Verify Premium
-</button>
-
-<p id="premiumStatus" style="margin-top:15px;"></p>
-
-</div>
-
-</section>
-
-<!-- PREMIUM FEATURES -->
-
-<section id="premiumFeatures" class="section">
-
-<div class="card">
-
-<h2>Premium Features</h2>
-
-<div id="lockedMessage" class="locked">
-You need premium to access this tab.
-</div>
-
-<div id="premiumContent" style="display:none;">
-
-<h2 style="margin-top:20px;">
-Create E-book
-</h2>
-
-<input type="text" id="ebookTitle" placeholder="Book Title">
-
-<input type="text" id="ebookDiscord" placeholder="Discord Username">
-
-<textarea id="ebookDesc" placeholder="Description"></textarea>
-
-<button class="submit-btn" onclick="submitEbook()">
-Submit E-book
-</button>
-
-<hr style="margin:40px 0;border:1px solid #222;">
-
-<h2>
-Create Thumbnail
-</h2>
-
-<input type="text" id="thumbText" placeholder="Thumbnail Text">
-
-<input type="text" id="thumbDiscord" placeholder="Discord Username">
-
-<textarea id="thumbDesc" placeholder="Description"></textarea>
-
-<button class="submit-btn" onclick="submitThumbnail()">
-Submit Thumbnail
-</button>
-
-</div>
-
-</div>
-
-<!-- ADMIN PANEL -->
-
-<div class="card" id="adminPanel" style="display:none;">
-
-<h2>Admin Orders Panel</h2>
-
-<h3>E-book Orders</h3>
-
-<div id="ebookOrders"></div>
-
-<br><br>
-
-<h3>Thumbnail Orders</h3>
-
-<div id="thumbnailOrders"></div>
-
-</div>
-
-</section>
-
-<!-- BOOK VIEWER -->
-
-<div id="bookViewer">
-
-<button class="close-book" onclick="closeBook()">
-Close
-</button>
-
-<section class="hero">
-
-<div class="hero-content">
-
-<h1>
-RIVALS: NOOB TO PRO
-</h1>
-
-<p>
-Written by Bloxverseeee
-</p>
-
-</div>
-
-</section>
-
-<div class="book-nav">
-
-<a href="#ack">Acknowledgment</a>
-<a href="#c1">Chapter 1</a>
-<a href="#c2">Chapter 2</a>
-<a href="#c3">Chapter 3</a>
-<a href="#c4">Chapter 4</a>
-<a href="#c5">Chapter 5</a>
-<a href="#c6">Chapter 6</a>
-
-</div>
-
-<div class="book-container">
-
-<section class="book-section" id="ack">
-
-<h2>
-Acknowledgment
-</h2>
-
-<img src="https://images.unsplash.com/photo-1511512578047-dfb367046420?q=80&w=1974&auto=format&fit=crop">
-
-<p>
-Before you begin this journey, there is one name that deserves respect above all others.
-</p>
-
-<p>
-<b>Bloxverseeee.</b>
-</p>
-
-<p>
-This book exists because of the vision, creativity, and passion of Bloxverseeee, the writer behind this complete Rivals mastery guide.
-</p>
-
-<p>
-This book was created for the grinders. For the players who stayed awake practicing aim at midnight. For the players who entered sweaty lobbies, got destroyed instantly, and still decided not to quit.
-</p>
-
-<p>
-Every page in this book was written with one purpose: to transform ordinary players into feared Rivals champions.
-</p>
-
-<p>
-One day your aim will become natural. One day your movement will confuse enemies. One day your confidence will scare opponents before the fight even starts.
-</p>
-
-<p>
-Welcome to the journey.
-</p>
-
-<p>
-— Bloxverseeee
-</p>
-
-</section>
-
-<section class="book-section" id="c1">
-
-<h2>
-Chapter 1 — The Birth Of A Noob
-</h2>
-
-<p>
-Every legend has an embarrassing beginning. Before the insane flicks. Before the impossible clutches. Before the crazy movement clips. Before the fearsome reputation.
-</p>
-
-<p>
-There was failure.
-</p>
-
-<p>
-Every Rivals player starts confused, nervous, and overwhelmed.
-</p>
-
-<p>
-Most beginners think pro players are gifted. But the truth is different. Every Rivals legend was once terrible.
-</p>
-
-<p>
-The difference is simple: they continued improving while others quit.
-</p>
-
-<p>
-Rivals is not only about aim. It is about movement, positioning, awareness, confidence, and discipline.
-</p>
-
-<p>
-Your journey officially begins here.
-</p>
-
-</section>
-
-<section class="book-section" id="c2">
-
-<h2>
-Chapter 2 — Understanding Controls & Settings
-</h2>
-
-<p>
-Most beginners believe skill comes only from fast reflexes. They are wrong.
-</p>
-
-<p>
-Before dominating Rivals, you must master control.
-</p>
-
-<p>
-Bad settings create missed shots and panic.
-</p>
-
-<p>
-The best setup is the one that feels natural to YOU.
-</p>
-
-<p>
-Comfort creates confidence. Confidence creates calmness. Calmness creates victories.
-</p>
-
-</section>
-
-<section class="book-section" id="c3">
-
-<h2>
-Chapter 3 — Aim Mastery & Winning Gunfights
-</h2>
-
-<p>
-Aim is more than moving your crosshair quickly.
-</p>
-
-<p>
-Most beginners miss shots because they panic. A pro stays calm.
-</p>
-
-<p>
-Tracking, flicking, and prediction combine together to create dangerous aim.
-</p>
-
-<p>
-Precision beats panic. Always.
-</p>
-
-<p>
-One day your aim will become a weapon.
-</p>
-
-</section>
-
-<section class="book-section" id="c4">
-
-<h2>
-Chapter 4 — Movement, Positioning & Game Sense
-</h2>
-
-<p>
-Aim wins fights. Movement wins survival.
-</p>
-
-<p>
-A stationary player becomes an easy target.
-</p>
-
-<p>
-Good movement creates confusion and survivability.
-</p>
-
-<p>
-Strong positioning creates safer fights and better control.
-</p>
-
-<p>
-Eventually you begin controlling fights strategically.
-</p>
-
-</section>
-
-<section class="book-section" id="c5">
-
-<h2>
-Chapter 5 — Becoming A Feared Rivals Pro
-</h2>
-
-<p>
-Every Rivals player dreams about becoming feared.
-</p>
-
-<p>
-A feared player has confidence, discipline, consistency, and calmness under pressure.
-</p>
-
-<p>
-Skill is earned through practice, failure, and growth.
-</p>
-
-<p>
-Eventually... you become the player others fear fighting.
-</p>
-
-</section>
-
-<section class="book-section" id="c6">
-
-<h2>
-Chapter 6 — Ultimate Tips & Tricks
-</h2>
-
-<p>
-There is no single trick that instantly makes someone a god player.
-</p>
-
-<p>
-Mastery comes from combining hundreds of small habits together.
-</p>
-
-<p>
-Stop panicking. Stay calm. Practice consistently.
-</p>
-
-<p>
-Confidence creates pressure. Discipline creates growth.
-</p>
-
-<p>
-One day... you will realize you became a pro.
-</p>
-
-<p>
-— Bloxverseeee
-</p>
-
-</section>
-
-</div>
-
-<div class="footer">
-Rivals Noob To Pro Guide © Bloxverseeee
-</div>
-
-</div>
-
-<!-- SCRIPT -->
-
-<script>
-
-let adminEmail = "akshtomar22@gmail.com";
-
-let ebookOrders = [];
-let thumbnailOrders = [];
-
-/* TABS */
-
-function showTab(tab){
-
-document.querySelectorAll(".section").forEach(sec=>{
-sec.classList.remove("active");
-});
-
-document.getElementById(tab).classList.add("active");
-
-}
-
-/* OPEN BOOK */
-
-function openBook(){
-
-document.getElementById("bookViewer").style.display = "block";
-
-window.scrollTo(0,0);
-
-}
-
-/* CLOSE BOOK */
-
-function closeBook(){
-
-document.getElementById("bookViewer").style.display = "none";
-
-}
-
-/* PREMIUM */
-
-function verifyPremium(){
-
-const email =
-document.getElementById("premiumEmail").value;
-
-if(email.trim() === ""){
-alert("Enter email first");
-return;
-}
-
-localStorage.setItem("premiumUser","true");
-localStorage.setItem("premiumEmail",email);
-
-document.getElementById("premiumStatus").innerHTML =
-"✅ Premium activated successfully!";
-
-if(email === adminEmail){
-
-document.getElementById("adminPanel").style.display = "block";
-
-}
-
-}
-
-/* PREMIUM REDIRECT */
-
-function goPremiumOrFeature(){
-
-if(localStorage.getItem("premiumUser") === "true"){
-
-showTab("premiumFeatures");
-unlockPremium();
-
-}else{
-
-showTab("premium");
-
-}
-
-}
-
-/* OPEN PREMIUM FEATURES */
-
-function openPremiumFeatures(){
-
-if(localStorage.getItem("premiumUser") === "true"){
-
-showTab("premiumFeatures");
-unlockPremium();
-
-}else{
-
-showTab("premiumFeatures");
-
-document.getElementById("lockedMessage").style.display = "block";
-
-document.getElementById("premiumContent").style.display = "none";
-
-}
-
-}
-
-/* UNLOCK */
-
-function unlockPremium(){
-
-document.getElementById("lockedMessage").style.display = "none";
-
-document.getElementById("premiumContent").style.display = "block";
-
-const email =
-localStorage.getItem("premiumEmail");
-
-if(email === adminEmail){
-
-document.getElementById("adminPanel").style.display = "block";
-
-renderOrders();
-
-}
-
-}
-
-/* SUBMIT EBOOK */
-
-function submitEbook(){
-
-const title =
-document.getElementById("ebookTitle").value;
-
-const discord =
-document.getElementById("ebookDiscord").value;
-
-const desc =
-document.getElementById("ebookDesc").value;
-
-if(title==="" || discord==="" || desc===""){
-alert("Fill all fields");
-return;
-}
-
-ebookOrders.push({
-title,
-discord,
-desc
-});
-
-renderOrders();
-
-alert("E-book submitted!");
-
-}
-
-/* SUBMIT THUMBNAIL */
-
-function submitThumbnail(){
-
-const text =
-document.getElementById("thumbText").value;
-
-const discord =
-document.getElementById("thumbDiscord").value;
-
-const desc =
-document.getElementById("thumbDesc").value;
-
-if(text==="" || discord==="" || desc===""){
-alert("Fill all fields");
-return;
-}
-
-thumbnailOrders.push({
-text,
-discord,
-desc
-});
-
-renderOrders();
-
-alert("Thumbnail submitted!");
-
-}
-
-/* RENDER ORDERS */
-
-function renderOrders(){
-
-const ebookBox =
-document.getElementById("ebookOrders");
-
-const thumbBox =
-document.getElementById("thumbnailOrders");
-
-ebookBox.innerHTML = "";
-thumbBox.innerHTML = "";
-
-ebookOrders.forEach(order=>{
-
-ebookBox.innerHTML += `
-<div class="order">
-<b>Title:</b> ${order.title}<br>
-<b>Discord:</b> ${order.discord}<br>
-<b>Description:</b> ${order.desc}
-</div>
-`;
-
-});
-
-thumbnailOrders.forEach(order=>{
-
-thumbBox.innerHTML += `
-<div class="order">
-<b>Thumbnail:</b> ${order.text}<br>
-<b>Discord:</b> ${order.discord}<br>
-<b>Description:</b> ${order.desc}
-</div>
-`;
-
-});
-
-}
-
-/* LOAD */
-
-window.onload = ()=>{
-
-if(localStorage.getItem("premiumEmail") === adminEmail){
-
-document.getElementById("adminPanel").style.display = "block";
-
-}
-
-}
-
-</script>
-
+    <header>
+        <h1>bloxverseeee</h1>
+        <p>bloxverse live ticket booking</p>
+    </header>
+
+    <div class="tabs">
+        <button class="tab-btn active" onclick="switchView('user-view')">🎟️ Ticket Booking</button>
+        <button class="tab-btn" onclick="switchView('admin-view')">⚡ Master Panel</button>
+    </div>
+
+    <!-- USER VIEW -->
+    <section id="user-view" class="view-section active">
+        <div class="card">
+            <h2>Claim Your Exclusive Pass</h2>
+            
+            <!-- Benefits Section -->
+            <div class="benefits-grid">
+                <div class="benefit-item">
+                    <span class="benefit-icon">🔴</span>
+                    <div class="benefit-title">Live Access</div>
+                    <div class="benefit-desc">Watch stream in real-time instantly</div>
+                </div>
+                <div class="benefit-item">
+                    <span class="benefit-icon">💬</span>
+                    <div class="benefit-title">Live Chat</div>
+                    <div class="benefit-desc">Interact with bloxverseeee live</div>
+                </div>
+                <div class="benefit-item">
+                    <span class="benefit-icon">🎁</span>
+                    <div class="benefit-title">Giveaways</div>
+                    <div class="benefit-desc">Eligible for live ticket-holder rewards</div>
+                </div>
+            </div>
+
+            <form id="ticketForm" onsubmit="registerTicket(event)">
+                <div class="form-group">
+                    <label>Your Name</label>
+                    <input type="text" id="userName" placeholder="Enter name to print on ticket" required>
+                </div>
+                <div class="form-group">
+                    <label>Your Email</label>
+                    <input type="email" id="userEmail" placeholder="Enter email address" required>
+                </div>
+                <button type="submit" class="btn">Get Free Ticket Now</button>
+            </form>
+
+            <div id="userStatus" class="status-box">🎉 Ticket Confirmed! Scroll down to see your pass.</div>
+
+            <!-- 3D Digital Pass -->
+            <div id="digitalTicket" class="ticket-pass">
+                <div id="liveBadge" class="live-banner" style="display: none;">● STREAM IS LIVE</div>
+                <h3 style="font-size: 1.5rem; letter-spacing: 1px; color: #fff;">BLOXVERSE OFFICIAL PASS</h3>
+                <p style="color: var(--text-muted); margin: 10px 0;">Pass Holder: <span id="passName" style="color: var(--accent-blue); font-weight: 600;">-</span></p>
+                <div style="border-top: 2px dashed var(--border); margin: 20px 0;"></div>
+                
+                <div id="noLinkMsg">
+                    <p style="color: #ffaa00; font-size: 0.9rem;">⏳ Stream hasn't started yet. The secret link will reveal here automatically when live!</p>
+                </div>
+                <div id="linkContainer" style="display: none;" class="stream-link-box">
+                    <p style="color: #10b981; font-weight: bold; font-size: 0.95rem;">💥 SECRETLINK UNLOCKED:</p>
+                    <a id="ticketStreamLink" href="#" target="_blank">JOIN STREAM NOW</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ADMIN PANEL -->
+    <section id="admin-view" class="view-section">
+        <div class="card">
+            <h2>Admin Security Login</h2>
+            
+            <div id="adminLoginBox">
+                <div class="form-group">
+                    <label>Master Security Code</label>
+                    <input type="password" id="adminCode" placeholder="Enter security key to enter dashboard">
+                </div>
+                <button type="button" class="btn" onclick="verifyAdmin()">Unlock Control Panel</button>
+            </div>
+
+            <div id="adminControls" style="display: none;">
+                <p style="color: #10b981; font-weight: bold; margin-bottom: 20px;">✓ Security Access Granted (Admin Authorized)</p>
+                
+                <div class="form-group">
+                    <label>Broadcast Live Stream Link</label>
+                    <input type="url" id="streamLinkInput" placeholder="Paste YouTube Unlisted/Live URL here">
+                </div>
+                
+                <button type="button" class="btn" onclick="updateStreamLink()" style="background: linear-gradient(45deg, #00f0ff, #0072ff);">🚀 Push Link to All Tickets</button>
+                
+                <div id="adminStatus" class="status-box"></div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // Real-time local simulation object
+        let streamState = {
+            link: "",
+            isLive: false
+        };
+
+        function switchView(viewId) {
+            document.querySelectorAll('.view-section').forEach(s => s.classList.remove('active'));
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            document.getElementById(viewId).classList.add('active');
+            event.target.classList.add('active');
+            syncTicketUI();
+        }
+
+        function registerTicket(e) {
+            e.preventDefault();
+            document.getElementById('passName').innerText = document.getElementById('userName').value;
+            document.getElementById('userStatus').style.display = 'block';
+            document.getElementById('digitalTicket').style.display = 'block';
+            syncTicketUI();
+        }
+
+        function verifyAdmin() {
+            const enteredCode = document.getElementById('adminCode').value.trim();
+            if (enteredCode === "BL@x>&₹s££££") {
+                document.getElementById('adminLoginBox').style.display = 'none';
+                document.getElementById('adminControls').style.display = 'block';
+            } else {
+                alert('🔴 Access Denied! Invalid Master Security Code.');
+            }
+        }
+
+        function updateStreamLink() {
+            const url = document.getElementById('streamLinkInput').value.trim();
+            if(!url) {
+                alert('Please input a valid streaming link!');
+                return;
+            }
+            streamState.link = url;
+            streamState.isLive = true;
+
+            const status = document.getElementById('adminStatus');
+            status.innerText = "⚡ Success! Link successfully pushed to all live tickets.";
+            status.style.display = "block";
+            syncTicketUI();
+        }
+
+        function syncTicketUI() {
+            if(streamState.isLive) {
+                const noLink = document.getElementById('noLinkMsg');
+                const linkCont = document.getElementById('linkContainer');
+                const badge = document.getElementById('liveBadge');
+                const aTag = document.getElementById('ticketStreamLink');
+
+                if(noLink && linkCont && badge && aTag) {
+                    noLink.style.display = 'none';
+                    linkCont.style.display = 'block';
+                    badge.style.display = 'inline-block';
+                    aTag.href = streamState.link;
+                }
+            }
+        }
+    </script>
 </body>
 </html>
